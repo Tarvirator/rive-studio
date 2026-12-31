@@ -1,5 +1,5 @@
 // Builds one control for every data binding found in a .riv file.
-import { h } from "./common.js";
+import { h } from "./common.js?v=055c0f1e";
 
 let uid = 0;
 

@@ -44,6 +44,10 @@ Everything is in `projects.json`.
 
 Supported controls: number, true/false, text, color, enum, trigger, image, nested view models and lists.
 
+## Change the code
+
+After changing a script or style in `assets`, run `node stamp.mjs` before uploading. It gives those files a new address, so visitors never get a new page with an old script. Adding or editing projects does not need it.
+
 ## Put it online for free
 
 It is plain files with no build step, so any static host works. The files to publish are `index.html`, `project.html`, `projects.json` and the folders `assets`, `apps`, `projects`, `thumbnails` and `vendor`.

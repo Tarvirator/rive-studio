@@ -68,8 +68,14 @@ export async function mountRive(canvas, project, extra = {}) {
     layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
     ...extra,
   });
-  r.resizeDrawingSurfaceToCanvas();
-  const sizer = new ResizeObserver(() => r.resizeDrawingSurfaceToCanvas());
+  // Rive measures the canvas as it looks right now. On the home page it may still be growing into
+  // place, so this draws for its full size.
+  const resize = () => {
+    const seen = canvas.getBoundingClientRect().width;
+    r.resizeDrawingSurfaceToCanvas(devicePixelRatio * (seen ? canvas.offsetWidth / seen : 1));
+  };
+  resize();
+  const sizer = new ResizeObserver(resize);
   sizer.observe(canvas);
   const dispose = () => { sizer.disconnect(); r.cleanup(); };
   return { rive: r, stateMachine, dispose };

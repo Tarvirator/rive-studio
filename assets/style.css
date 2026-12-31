@@ -114,6 +114,26 @@ a:hover + .tip, a:focus-visible + .tip { opacity: 1; }
   .words h2 { font-size: clamp(32px, 9vw, 64px); }
 }
 
+/* Scrolling. A screen holds still while the next one slides over it, and the new one's picture
+   and words come in as it arrives. Browsers without scroll timelines get a simple entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .show { overflow: clip; }
+  @supports (animation-timeline: view()) {
+    .hero, .show { view-timeline: --screen-view; }
+    .hero > .sweep, .hero > .title, .art, .words { animation: leave linear both; animation-timeline: --screen-view; animation-range: exit 0% exit 100%; }
+    .art > * { animation: grow cubic-bezier(.2, .6, .3, 1) both; animation-timeline: --screen-view; animation-range: entry 10% entry 95%; }
+    .words > * { animation: rise cubic-bezier(.2, .6, .3, 1) both; animation-timeline: --screen-view; animation-range: entry 40% entry 80%; }
+    .words > p { animation-range: entry 48% entry 88%; }
+    .words > .btn.go { animation: edge 7s linear infinite, rise cubic-bezier(.2, .6, .3, 1) both; animation-timeline: auto, --screen-view; animation-range: normal, entry 56% entry 96%; }
+  }
+  @keyframes leave { to { transform: translateY(var(--screen)) scale(.88); opacity: .25; } }
+  @keyframes grow { from { transform: translateY(12%) scale(.7); } }
+  @keyframes rise { from { transform: translateY(90px); opacity: 0; } }
+  .simple .art > *, .simple .words { transition: transform .7s cubic-bezier(.2, .6, .3, 1), opacity .5s; }
+  .simple .show:not(.in) .art > * { transform: scale(.8); opacity: 0; }
+  .simple .show:not(.in) .words { transform: translateY(60px); opacity: 0; }
+}
+
 .back { display: inline-block; margin-bottom: 20px; padding: 6px 0; color: var(--soft); }
 .back:hover { color: var(--text); }
 .project { display: grid; grid-template-columns: minmax(0, auto) minmax(300px, 1fr); gap: 24px; align-items: start; }

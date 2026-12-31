@@ -1,5 +1,5 @@
-import { h, loadCatalog, mountRive } from "./common.js";
-import { buildControls } from "./controls.js";
+import { h, loadCatalog, mountRive } from "./common.js?v=055c0f1e";
+import { buildControls } from "./controls.js?v=055c0f1e";
 
 const $ = (id) => document.getElementById(id);
 

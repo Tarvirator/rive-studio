@@ -1,4 +1,4 @@
-import { h } from "./common.js";
+import { h } from "./common.js?v=055c0f1e";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LAP = 18; // seconds for a tile to travel the whole curve

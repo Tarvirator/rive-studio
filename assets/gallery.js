@@ -1,5 +1,5 @@
-import { h, loadCatalog, mountRive } from "./common.js";
-import { makeHero } from "./hero.js";
+import { h, loadCatalog, mountRive } from "./common.js?v=055c0f1e";
+import { makeHero } from "./hero.js?v=055c0f1e";
 
 const $ = (id) => document.getElementById(id);
 
@@ -81,6 +81,16 @@ function addCue(hero, first) {
   update();
 }
 
+/** The scroll animation is in style.css. This gives browsers without scroll timelines a simple entrance. */
+function simpleEntrance(shows) {
+  if (calm || CSS.supports("animation-timeline", "view()")) return;
+  document.documentElement.classList.add("simple");
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) if (isIntersecting) target.classList.add("in");
+  }, { threshold: 0.3 });
+  shows.forEach((s) => seen.observe(s));
+}
+
 /** The project names in the top bar. The first screen counts as -1: no project yet. */
 function wireJump(hero, shows) {
   const links = [...$("names").querySelectorAll("a")];
@@ -127,6 +137,7 @@ try {
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) shows.find((s) => s.id === wanted)?.scrollIntoView({ behavior: "instant" });
   if (projects.length) addCue(hero, shows[0]);
+  simpleEntrance(shows);
 } catch (err) {
   console.error(err);
   $("empty").textContent = "The project list could not be loaded. Refresh the page to try again.";
