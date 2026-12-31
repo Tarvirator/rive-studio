@@ -42,7 +42,7 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .home .top { position: sticky; top: 0; z-index: 2; flex-wrap: nowrap; justify-content: space-between; height: var(--bar); padding: 0 clamp(16px, 3vw, 56px); background: var(--bg); }
 .home .brand { letter-spacing: 0; white-space: nowrap; }
 .jump { display: flex; align-items: center; gap: 8px; }
-.names { display: flex; gap: 4px; margin-right: 12px; }
+.names { display: flex; gap: 4px; }
 .names a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--soft); font-size: 15px; font-weight: 500; white-space: nowrap; }
 .names a:hover { color: var(--text); }
 .names a[aria-current] { background: var(--raised); color: var(--text); }
@@ -51,8 +51,6 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .home .tight { gap: 16px; }
 .tight .jump { min-width: 0; }
 .tight .jump select { display: block; flex: 0 1 auto; }
-.tight .jump .btn { flex: none; }
-.jump .btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
 .empty:not(:empty) { padding: 48px clamp(16px, 3vw, 56px); font-size: 18px; }
 /* The first screen. Each tile is a point that hero.js moves along a curve. */
 .hero { position: relative; display: grid; grid-template-columns: 42fr 58fr; min-height: calc(var(--screen) + 1px); overflow: hidden; }

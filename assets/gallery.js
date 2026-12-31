@@ -81,7 +81,7 @@ function addCue(hero, first) {
   update();
 }
 
-/** The project names and arrows in the top bar. The first screen counts as -1: no project yet. */
+/** The project names in the top bar. The first screen counts as -1: no project yet. */
 function wireJump(hero, shows) {
   const links = [...$("names").querySelectorAll("a")];
   let at;
@@ -92,8 +92,6 @@ function wireJump(hero, shows) {
     at = now;
     links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     $("pick").selectedIndex = at + 1;
-    $("prev").disabled = at < 0;
-    $("next").disabled = at === shows.length - 1;
   };
   const fit = () => {
     $("top").classList.remove("tight");
@@ -101,9 +99,14 @@ function wireJump(hero, shows) {
     update();
   };
   const go = (i) => (i < 0 ? hero : shows[i])?.scrollIntoView();
-  $("prev").onclick = () => go(at - 1);
-  $("next").onclick = () => go(at + 1);
   $("pick").onchange = (e) => go(e.target.selectedIndex - 1);
+  // The site name leads back to the first screen without loading the page again.
+  $("top").querySelector(".brand a").onclick = (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", location.pathname);
+    go(-1);
+  };
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", fit);
   document.fonts.ready.then(fit);
