@@ -2,6 +2,7 @@
   "site": {
     "name": "Rive Studio",
     "byline": "by Shahriar",
+    "intro": "Interactive Rive animations by Shahriar. Pick one and play with it.",
     "creator": "Shahriar"
   },
   "projects": [
@@ -10,6 +11,7 @@
       "title": "Ava",
       "file": "projects/ava.riv",
       "thumbnail": "thumbnails/ava.webp",
+      "tile": "thumbnails/tiles/ava.mp4",
       "live": true,
       "description": "The mascot of an education app. She listens, thinks and talks, with a mouth shape for each speech sound.",
       "tags": [
@@ -126,6 +128,7 @@
       "title": "Maitre Chat",
       "file": "projects/maitrechat.riv",
       "thumbnail": "thumbnails/maitrechat.webp",
+      "tile": "thumbnails/tiles/maitrechat.mp4",
       "live": true,
       "description": "The cat lawyer from lextoi.fr. Ten moods, from curious to celebrating to fast asleep.",
       "tags": [
@@ -134,7 +137,7 @@
         "Legal"
       ],
       "updated": "2026-12-31",
-      "background": "#fffbf0",
+      "background": "#f1e6d3",
       "controls": {
         "mood": {
           "label": "Mood",
@@ -170,6 +173,7 @@
       "title": "Robot",
       "file": "projects/robot.riv",
       "thumbnail": "thumbnails/robot.webp",
+      "tile": "thumbnails/tiles/robot.mp4",
       "clip": "thumbnails/robot.webm",
       "description": "A cheerful character with six moods. It can wave, jump or get stressed.",
       "tags": [
@@ -178,7 +182,7 @@
       ],
       "updated": "2026-12-31",
       "background": "#ffffff",
-      "color": "#8fd6c8",
+      "color": "#d3e2da",
       "note": "A short Rive intro plays first.",
       "controls": {
         "enumProperty": {
@@ -194,6 +198,7 @@
       "title": "Character Avatars",
       "file": "projects/character-avatars.riv",
       "thumbnail": "thumbnails/character-avatars.webp",
+      "tile": "thumbnails/tiles/character-avatars.mp4",
       "clip": "thumbnails/character-avatars.webm",
       "description": "Seven animal avatars, from an owl to a penguin. Pick one and it swaps into place.",
       "tags": [
@@ -203,7 +208,7 @@
       ],
       "updated": "2026-12-31",
       "background": "#fff0dd",
-      "color": "#2f2456",
+      "color": "#e2ccd1",
       "note": "A short Rive intro plays first.",
       "start": {
         "numberProperty": 1
@@ -228,6 +233,7 @@
       "title": "Raccoon",
       "file": "projects/raccoon.riv",
       "thumbnail": "thumbnails/raccoon.webp",
+      "tile": "thumbnails/tiles/raccoon.mp4",
       "clip": "thumbnails/raccoon.webm",
       "description": "A raccoon that turns its head to follow your cursor.",
       "tags": [
@@ -244,6 +250,7 @@
       "title": "Subscribe Button",
       "file": "projects/subscribe-button.riv",
       "thumbnail": "thumbnails/subscribe-button.webp",
+      "tile": "thumbnails/tiles/subscribe-button.mp4",
       "clip": "thumbnails/subscribe-button.mp4",
       "description": "A subscribe button that reacts to hovering and clicking.",
       "tags": [
@@ -268,6 +275,7 @@
       "title": "Industry Patterns",
       "file": "projects/industry-patterns.riv",
       "thumbnail": "thumbnails/industry-patterns.webp",
+      "tile": "thumbnails/tiles/industry-patterns.mp4",
       "clip": "thumbnails/industry-patterns.webm",
       "description": "Four shape patterns that break into smaller tiles and show their name on hover.",
       "tags": [
@@ -327,8 +335,9 @@
       "id": "yokoyoma",
       "title": "Yokoyoma",
       "app": "apps/yokoyoma/index.html",
-      "thumbnail": "thumbnails/yokoyoma-laptop.webp",
-      "clip": "thumbnails/yokoyoma-laptop.webm",
+      "thumbnail": "thumbnails/yokoyoma.webp",
+      "tile": "thumbnails/tiles/yokoyoma.mp4",
+      "clip": "thumbnails/yokoyoma.webm",
       "description": "A Japanese lesson built as one Rive app. Listen, repeat, play the word game or sing along.",
       "tags": [
         "App",

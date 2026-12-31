@@ -26,8 +26,8 @@ Run it again with the same file name to replace the file with a newer export.
 
 Everything is in `projects.json`.
 
-- `site`: the site `name`, the `byline` under it, and `creator` (shown on project pages when filled in).
-- Each project: `title`, `description` (one short sentence, also shown on the home page), `tags`, `updated`, `thumbnail` (still picture), `clip` (looping video, shown instead of the picture), `live` (`true` plays the animation itself on the home page; best for files without the Rive intro), `background` (the color behind the animation), `color` (the color of the whole screen on the home page, same as `background` if left out; both as `#rrggbb`; if a clip has its own background, use that same color, or a `.webm` clip with a transparent background) and `note` (a line above the controls).
+- `site`: the site `name`, the `byline` under it, the `intro` sentence on the first screen, and `creator` (shown on project pages when filled in).
+- Each project: `title`, `description` (one short sentence, also shown on the home page), `tags`, `updated`, `thumbnail` (still picture), `clip` (looping video, shown instead of the picture), `tile` (a small square looping `.mp4`, about 400 pixels wide, for the moving tiles on the first screen, with a still picture of the same name ending in `.webp` next to it; without it the tile shows the `thumbnail`), `live` (`true` plays the animation itself on the home page; best for files without the Rive intro), `background` (the color behind the animation), `color` (the color of the whole screen on the home page, same as `background` if left out; both as `#rrggbb`; if a clip has its own background, use that same color, or a `.webm` clip with a transparent background) and `note` (a line above the controls).
 - `controls` (optional) gives a binding a friendlier look. Use the exact property name from Rive:
   - `"label"`: the name to show.
   - `"options"`: turns a number into named buttons, such as `{ "0": "Idle", "1": "Happy" }`.

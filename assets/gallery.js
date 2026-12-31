@@ -1,4 +1,5 @@
 import { h, loadCatalog, mountRive } from "./common.js";
+import { makeHero } from "./hero.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -70,18 +71,28 @@ function makeShow(project) {
   return show;
 }
 
-/** The project names and arrows in the top bar. */
-function wireJump(shows) {
+/** A hint on the first screen that there is more below. It leaves once you scroll and returns at the top. */
+function addCue(hero, first) {
+  const cue = h("button", { className: "cue", type: "button", onclick: () => first.scrollIntoView() },
+    "Scroll for more", h("span", { className: "arrow", "aria-hidden": "true" }, "↓"));
+  const update = () => cue.classList.toggle("gone", scrollY > 40);
+  addEventListener("scroll", update, { passive: true });
+  hero.append(cue);
+  update();
+}
+
+/** The project names and arrows in the top bar. The first screen counts as -1: no project yet. */
+function wireJump(hero, shows) {
   const links = [...$("names").querySelectorAll("a")];
-  let at = -1;
+  let at;
   const update = () => {
     const line = innerHeight * 0.35; // a project counts once it reaches the upper third
-    const now = Math.max(0, shows.findLastIndex((s) => s.getBoundingClientRect().top <= line));
+    const now = shows.findLastIndex((s) => s.getBoundingClientRect().top <= line);
     if (now === at) return;
     at = now;
     links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    $("pick").selectedIndex = at;
-    $("prev").disabled = at === 0;
+    $("pick").selectedIndex = at + 1;
+    $("prev").disabled = at < 0;
     $("next").disabled = at === shows.length - 1;
   };
   const fit = () => {
@@ -89,9 +100,10 @@ function wireJump(shows) {
     $("top").classList.toggle("tight", $("top").scrollWidth > $("top").clientWidth);
     update();
   };
-  $("prev").onclick = () => shows[at - 1]?.scrollIntoView();
-  $("next").onclick = () => shows[at + 1]?.scrollIntoView();
-  $("pick").onchange = (e) => shows[e.target.selectedIndex].scrollIntoView();
+  const go = (i) => (i < 0 ? hero : shows[i])?.scrollIntoView();
+  $("prev").onclick = () => go(at - 1);
+  $("next").onclick = () => go(at + 1);
+  $("pick").onchange = (e) => go(e.target.selectedIndex - 1);
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", fit);
   document.fonts.ready.then(fit);
@@ -103,13 +115,15 @@ try {
   const { site, projects } = await loadCatalog();
   document.title = site.fullName;
   const shows = projects.map(makeShow);
-  $("shows").append(...shows);
+  const hero = makeHero(site, projects);
+  if (projects.length) $("shows").append(hero, ...shows);
   $("names").append(...projects.map((p) => h("li", {}, h("a", { href: `#${p.id}` }, p.title))));
-  $("pick").append(...projects.map((p) => h("option", {}, p.title)));
-  if (projects.length) wireJump(shows);
+  $("pick").append(h("option", {}, "All projects"), ...projects.map((p) => h("option", {}, p.title)));
+  if (projects.length) wireJump(hero, shows);
   else $("empty").textContent = "No projects yet.";
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) shows.find((s) => s.id === wanted)?.scrollIntoView({ behavior: "instant" });
+  if (projects.length) addCue(hero, shows[0]);
 } catch (err) {
   console.error(err);
   $("empty").textContent = "The project list could not be loaded. Refresh the page to try again.";
