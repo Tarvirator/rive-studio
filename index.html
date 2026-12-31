@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rive Studio by Shahriar</title>
+<meta name="description" content="Interactive Rive animations you can play with in the browser.">
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <h1 class="brand"><a href="./" data-site-name>Rive Studio <span>by Shahriar</span></a></h1>
+  <nav class="jump" id="jump" aria-label="Projects" hidden>
+    <ul class="names" id="names"></ul>
+    <!-- Takes over from the names when they do not fit. -->
+    <select id="pick" aria-label="Go to project"></select>
+    <button class="btn small" id="prev" type="button" aria-label="Previous project">↑</button>
+    <button class="btn small" id="next" type="button" aria-label="Next project">↓</button>
+  </nav>
+</header>
+<main id="shows">
+  <p class="note empty" id="empty" aria-live="polite"></p>
+</main>
+<script type="module" src="assets/gallery.js"></script>
+</body>
+</html>

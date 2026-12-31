@@ -1,0 +1,4 @@
+# Editor backups and the original exports stay private; the site uses projects/
+*.rev
+/*.riv
+.claude/

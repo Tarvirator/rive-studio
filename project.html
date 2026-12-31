@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project</title>
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-site-name>Rive Studio <span>by Shahriar</span></a>
+</header>
+<main class="wrap">
+  <a class="back" id="back" href="./"><span aria-hidden="true">←</span> All projects</a>
+  <p class="note" id="problem" role="alert" hidden></p>
+  <div class="project" id="project" hidden>
+    <section class="stage" id="stage" aria-label="Live preview">
+      <div id="view"></div>
+      <button class="btn on-stage" id="fullscreen" type="button">Full screen</button>
+    </section>
+    <div class="side">
+      <section class="panel about">
+        <h1 id="title"></h1>
+        <p class="by" id="creator" hidden></p>
+        <p id="description"></p>
+        <ul class="tags" id="tags"></ul>
+        <p class="meta" id="updated"></p>
+        <button class="btn" id="copy" type="button">Copy link</button>
+      </section>
+      <section class="panel play">
+        <div class="panel-head">
+          <h2>Play with it</h2>
+          <button class="btn small" id="reset" type="button">Reset</button>
+        </div>
+        <div class="control" id="versions" hidden>
+          <span class="control-name" id="versions-name">Version</span>
+          <div class="chips" id="version-list" role="group" aria-labelledby="versions-name"></div>
+        </div>
+        <div id="controls"><p class="note">Loading controls…</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="assets/project.js"></script>
+</body>
+</html>

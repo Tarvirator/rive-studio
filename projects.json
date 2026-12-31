@@ -1,0 +1,345 @@
+{
+  "site": {
+    "name": "Rive Studio",
+    "byline": "by Shahriar",
+    "creator": "Shahriar"
+  },
+  "projects": [
+    {
+      "id": "ava",
+      "title": "Ava",
+      "file": "projects/ava.riv",
+      "thumbnail": "thumbnails/ava.webp",
+      "live": true,
+      "description": "The mascot of an education app. She listens, thinks and talks, with a mouth shape for each speech sound.",
+      "tags": [
+        "Character",
+        "Mascot",
+        "Education",
+        "Lip sync"
+      ],
+      "updated": "2026-12-31",
+      "background": "#c9c6f2",
+      "presets": [
+        {
+          "label": "Idle",
+          "set": {
+            "expressionCtrl": 0,
+            "mouthShape": 0
+          }
+        },
+        {
+          "label": "Happy",
+          "set": {
+            "expressionCtrl": 1,
+            "mouthShape": 12
+          }
+        },
+        {
+          "label": "Sad",
+          "set": {
+            "expressionCtrl": 2,
+            "mouthShape": 13
+          }
+        },
+        {
+          "label": "Surprised",
+          "set": {
+            "expressionCtrl": 3,
+            "mouthShape": 14
+          }
+        },
+        {
+          "label": "Talking",
+          "set": {
+            "expressionCtrl": 5,
+            "mouthShape": 0
+          },
+          "cycle": {
+            "property": "mouthShape",
+            "every": 140,
+            "values": [
+              3,
+              6,
+              10,
+              0,
+              1,
+              2,
+              4,
+              1,
+              5,
+              1,
+              0,
+              7,
+              1,
+              2,
+              8,
+              7,
+              9,
+              4,
+              2,
+              7,
+              9,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "controls": {
+        "expressionCtrl": {
+          "label": "Expression",
+          "options": {
+            "0": "Idle",
+            "1": "Happy",
+            "2": "Sad",
+            "3": "Surprised",
+            "4": "Thinking",
+            "5": "Talking",
+            "6": "Listening"
+          }
+        },
+        "mouthShape": {
+          "label": "Mouth shape",
+          "options": {
+            "0": "Neutral",
+            "1": "Ah",
+            "2": "Ee",
+            "3": "Uh",
+            "4": "M",
+            "5": "F",
+            "6": "L",
+            "7": "D",
+            "8": "S",
+            "9": "Woo",
+            "10": "Oh",
+            "11": "R",
+            "12": "Happy",
+            "13": "Sad",
+            "14": "Surprised"
+          }
+        }
+      }
+    },
+    {
+      "id": "maitrechat",
+      "title": "Maitre Chat",
+      "file": "projects/maitrechat.riv",
+      "thumbnail": "thumbnails/maitrechat.webp",
+      "live": true,
+      "description": "The cat lawyer from lextoi.fr. Ten moods, from curious to celebrating to fast asleep.",
+      "tags": [
+        "Character",
+        "Cat",
+        "Legal"
+      ],
+      "updated": "2026-12-31",
+      "background": "#fffbf0",
+      "controls": {
+        "mood": {
+          "label": "Mood",
+          "options": {
+            "0": "Idle",
+            "1": "Happy",
+            "2": "Curious",
+            "3": "Encourage",
+            "4": "Sad",
+            "5": "Celebration",
+            "6": "Sleep",
+            "7": "Miss you",
+            "8": "Teach",
+            "9": "Wave"
+          }
+        },
+        "wave": {
+          "hidden": true
+        },
+        "levelup": {
+          "hidden": true
+        },
+        "correct": {
+          "hidden": true
+        },
+        "wrong": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "robot",
+      "title": "Robot",
+      "file": "projects/robot.riv",
+      "thumbnail": "thumbnails/robot.webp",
+      "clip": "thumbnails/robot.webm",
+      "description": "A cheerful character with six moods. It can wave, jump or get stressed.",
+      "tags": [
+        "Character",
+        "Robot"
+      ],
+      "updated": "2026-12-31",
+      "background": "#ffffff",
+      "color": "#8fd6c8",
+      "note": "A short Rive intro plays first.",
+      "controls": {
+        "enumProperty": {
+          "label": "Mood"
+        },
+        "numberProperty": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "character-avatars",
+      "title": "Character Avatars",
+      "file": "projects/character-avatars.riv",
+      "thumbnail": "thumbnails/character-avatars.webp",
+      "clip": "thumbnails/character-avatars.webm",
+      "description": "Seven animal avatars, from an owl to a penguin. Pick one and it swaps into place.",
+      "tags": [
+        "Character",
+        "Avatars",
+        "Animals"
+      ],
+      "updated": "2026-12-31",
+      "background": "#fff0dd",
+      "color": "#2f2456",
+      "note": "A short Rive intro plays first.",
+      "start": {
+        "numberProperty": 1
+      },
+      "controls": {
+        "numberProperty": {
+          "label": "Animal",
+          "options": {
+            "1": "Owl",
+            "2": "Horse",
+            "3": "Fox",
+            "4": "Horse, pink",
+            "5": "Pig",
+            "6": "Penguin",
+            "7": "Rabbit"
+          }
+        }
+      }
+    },
+    {
+      "id": "raccoon",
+      "title": "Raccoon",
+      "file": "projects/raccoon.riv",
+      "thumbnail": "thumbnails/raccoon.webp",
+      "clip": "thumbnails/raccoon.webm",
+      "description": "A raccoon that turns its head to follow your cursor.",
+      "tags": [
+        "Character",
+        "Cursor follow"
+      ],
+      "updated": "2026-12-31",
+      "background": "#ffffff",
+      "color": "#8f9eb1",
+      "note": "A short Rive intro plays first. Then move your cursor or finger over the picture and the raccoon follows it."
+    },
+    {
+      "id": "subscribe-button",
+      "title": "Subscribe Button",
+      "file": "projects/subscribe-button.riv",
+      "thumbnail": "thumbnails/subscribe-button.webp",
+      "clip": "thumbnails/subscribe-button.mp4",
+      "description": "A subscribe button that reacts to hovering and clicking.",
+      "tags": [
+        "Button",
+        "UI"
+      ],
+      "updated": "2026-12-31",
+      "background": "#282828",
+      "note": "A short Rive intro plays first. Then hover over the button and click it, or use the switches: Clicked needs Hover on too. Reset starts it over.",
+      "restartOnReset": true,
+      "controls": {
+        "IsHover": {
+          "label": "Hover"
+        },
+        "Clicked": {
+          "label": "Clicked"
+        }
+      }
+    },
+    {
+      "id": "industry-patterns",
+      "title": "Industry Patterns",
+      "file": "projects/industry-patterns.riv",
+      "thumbnail": "thumbnails/industry-patterns.webp",
+      "clip": "thumbnails/industry-patterns.webm",
+      "description": "Four shape patterns that break into smaller tiles and show their name on hover.",
+      "tags": [
+        "Pattern",
+        "Hover"
+      ],
+      "updated": "2026-12-31",
+      "background": "#f6f5ee",
+      "note": "A short Rive intro plays first. Then hover over a pattern or use its switch.",
+      "artboards": [
+        "Fintech",
+        "MedTech",
+        "Education",
+        "Venture"
+      ],
+      "controls": {
+        "IsHover": {
+          "label": "Hover"
+        }
+      },
+      "board": {
+        "name": "MainBoard",
+        "ratio": 1.995,
+        "eyebrow": "Director, Human + AI Product Design",
+        "title": "I design the systems that make good decisions",
+        "accent": "visible and repeatable at scale.",
+        "text": "Talented teams don’t fail from a lack of talent. They fail because decisions don’t scale. Growth outpaces process. Ownership blurs. And without a shared map of how work actually connects, even the right calls disappear into the noise.",
+        "buttons": [
+          "View Leadership work",
+          "Start a conversation →"
+        ],
+        "controls": {
+          "Fintech": {
+            "IsHover": {
+              "label": "Fintech"
+            }
+          },
+          "MedTech": {
+            "IsHover": {
+              "label": "MedTech"
+            }
+          },
+          "Education": {
+            "IsHover": {
+              "label": "Education"
+            }
+          },
+          "Venture": {
+            "IsHover": {
+              "label": "Venture"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "yokoyoma",
+      "title": "Yokoyoma",
+      "app": "apps/yokoyoma/index.html",
+      "thumbnail": "thumbnails/yokoyoma-laptop.webp",
+      "clip": "thumbnails/yokoyoma-laptop.webm",
+      "description": "A Japanese lesson built as one Rive app. Listen, repeat, play the word game or sing along.",
+      "tags": [
+        "App",
+        "Education",
+        "Japanese",
+        "Sound"
+      ],
+      "updated": "2026-09-07",
+      "background": "#5ff0ff",
+      "color": "#12355b",
+      "note": "This one has sound. Press the red play button to start the lesson. The buttons along the bottom open the word game, the character chart, the vocabulary cards and the song."
+    }
+  ]
+}
